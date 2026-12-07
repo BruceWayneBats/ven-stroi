@@ -1,0 +1,218 @@
+/* =========================================================
+   Вен-строй — версия в цветах компании
+   Светлая база + петроль и ледяная бирюзь из логотипа.
+   Подключается после styles.css и переопределяет палитру.
+   ========================================================= */
+
+:root {
+  --bg: #FFFFFF;
+  --bg-2: #F2F7FA;
+  --surface: #FFFFFF;
+  --surface-2: #E8F1F6;
+  --line: #D3E1E9;
+  --line-soft: #E4EDF3;
+  --text: #0B2A3B;
+  --muted: #4B6B7C;
+  --muted-2: #7A94A3;
+
+  /* акцент: петроль из логотипа */
+  --copper: #004E6C;
+  --copper-hi: #0A6A8C;
+  --copper-deep: #00304E;
+  --led: #17A673;
+
+  /* акцент на тёмных поверхностях (лайтбокс, подвал) */
+  --on-dark: #FFFFFF;
+  --on-dark-muted: rgba(255, 255, 255, 0.72);
+  --on-dark-line: rgba(255, 255, 255, 0.18);
+  --on-dark-accent: #7CC8E0;
+
+  --shadow-card: 0 1px 2px rgba(0, 48, 78, 0.04), 0 16px 34px -24px rgba(0, 48, 78, 0.28);
+  --shadow-lift: 0 2px 4px rgba(0, 48, 78, 0.05), 0 26px 48px -26px rgba(0, 48, 78, 0.38);
+}
+
+/* ---------- База ---------- */
+body {
+  background:
+    radial-gradient(900px 600px at 82% -10%, rgba(0, 78, 108, 0.07), transparent 60%),
+    radial-gradient(700px 500px at 0% 40%, rgba(0, 78, 108, 0.04), transparent 60%),
+    var(--bg);
+}
+
+::selection { background: var(--copper); color: #fff; }
+.skip-link { color: #fff; }
+
+/* ---------- Кнопки ---------- */
+.btn--copper {
+  color: #fff;
+  box-shadow: 0 10px 30px -12px rgba(0, 78, 108, 0.55);
+}
+.btn--copper:hover { box-shadow: 0 18px 36px -14px rgba(10, 106, 140, 0.6); }
+
+.btn--ghost { background: rgba(0, 78, 108, 0.04); }
+.btn--ghost:hover { background: rgba(0, 78, 108, 0.08); }
+
+/* ---------- Шапка ---------- */
+.header.is-scrolled {
+  background: rgba(255, 255, 255, 0.9);
+  border-bottom-color: var(--line);
+}
+
+/* логотип компании вместо нарисованного знака */
+.brand { gap: 0; }
+.brand__logo {
+  display: block;
+  width: auto;
+  height: 44px;
+  transition: transform 0.35s var(--ease-out);
+}
+.brand:hover .brand__logo { transform: translateY(-1px); }
+
+.nav__link.is-active { background: rgba(0, 78, 108, 0.10); }
+
+/* ---------- Мобильное меню ---------- */
+.mobile-menu { background: rgba(255, 255, 255, 0.97); }
+
+/* ---------- Теги и индикаторы ---------- */
+.tag b {
+  border-color: rgba(0, 78, 108, 0.3);
+  background: rgba(0, 78, 108, 0.06);
+}
+.tag.is-live::before { box-shadow: 0 0 0 4px rgba(23, 166, 115, 0.16); }
+.tag.is-live b { background: rgba(0, 78, 108, 0.12); }
+
+.led { box-shadow: 0 0 0 4px rgba(23, 166, 115, 0.16); }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(23, 166, 115, 0.14); }
+  50% { box-shadow: 0 0 0 8px rgba(23, 166, 115, 0.03); }
+}
+
+.eyebrow { background: rgba(0, 78, 108, 0.04); }
+
+/* ---------- HERO ---------- */
+.hero__photo { box-shadow: 0 30px 60px -32px rgba(0, 48, 78, 0.4); }
+.hero__photo figcaption {
+  left: auto;
+  right: 14px;
+  background: rgba(0, 30, 50, 0.72);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* плашка с логотипом на фото */
+.hero__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(0, 78, 108, 0.14);
+  box-shadow: 0 12px 26px -14px rgba(0, 48, 78, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hero__badge img { width: 100%; height: 100%; object-fit: contain; }
+
+.legend {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 24px 50px -24px rgba(0, 48, 78, 0.35);
+}
+.legend__row:hover,
+.legend__row.is-active { background: rgba(0, 78, 108, 0.08); }
+.legend__row:hover i,
+.legend__row.is-active i { background: rgba(0, 78, 108, 0.32); }
+
+/* ---------- PROOF ---------- */
+.proof { background: var(--bg-2); }
+.proof-card {
+  box-shadow: var(--shadow-card);
+}
+.proof-card:hover {
+  border-color: rgba(0, 78, 108, 0.45);
+  box-shadow: var(--shadow-lift);
+}
+
+/* ---------- SERVICES ---------- */
+.service:hover { background: rgba(0, 78, 108, 0.04); }
+.service:hover .service__tags li { border-color: rgba(0, 78, 108, 0.4); }
+
+/* ---------- PORTFOLIO ---------- */
+.filter.is-active { color: #fff; }
+.shot { box-shadow: var(--shadow-card); }
+.shot:hover { border-color: rgba(0, 78, 108, 0.5); }
+.shot__cap { color: #fff; }
+.portfolio__note a,
+.reviews__note a { border-bottom-color: rgba(10, 106, 140, 0.35); }
+
+/* ---------- PRICES ---------- */
+.prices { background: var(--bg-2); }
+.price-tab { box-shadow: var(--shadow-card); }
+.price-tab span { background: rgba(0, 78, 108, 0.08); }
+.price-tab:hover { border-color: rgba(0, 78, 108, 0.5); }
+.price-tab.is-active {
+  background: linear-gradient(180deg, rgba(0, 78, 108, 0.14), rgba(0, 78, 108, 0.05));
+}
+.price-tab.is-active span { color: #fff; }
+.price-panel { box-shadow: var(--shadow-card); }
+
+/* ---------- PROCESS ---------- */
+.step { box-shadow: var(--shadow-card); }
+.step:hover {
+  border-color: rgba(0, 78, 108, 0.45);
+  box-shadow: var(--shadow-lift);
+}
+.step__n { border-color: rgba(0, 78, 108, 0.3); }
+
+/* ---------- REVIEWS ---------- */
+.review { box-shadow: var(--shadow-card); }
+.review:hover { border-color: rgba(0, 78, 108, 0.45); }
+
+/* ---------- CONTACTS ---------- */
+.msg--max:hover { color: #fff; }
+.map-card { box-shadow: var(--shadow-card); }
+
+/* ---------- FOOTER: тёмный петроль ---------- */
+.footer {
+  background: var(--copper-deep);
+  border-top-color: transparent;
+  color: var(--on-dark);
+}
+.footer__logo {
+  display: block;
+  width: auto;
+  height: 76px;
+}
+.footer__name { color: var(--on-dark); }
+.footer__sub { color: var(--on-dark-muted); }
+.footer__nav { color: var(--on-dark-muted); }
+.footer__nav a:hover { color: var(--on-dark-accent); }
+.footer__copy { color: rgba(255, 255, 255, 0.55); }
+
+/* ---------- LIGHTBOX: остаётся тёмным ---------- */
+.lightbox__figure img { border-color: rgba(255, 255, 255, 0.14); }
+.lightbox__figure figcaption { color: #C9D6DD; }
+.lightbox__close,
+.lightbox__nav {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+.lightbox__close:hover,
+.lightbox__nav:hover {
+  border-color: var(--on-dark-accent);
+  color: var(--on-dark-accent);
+  background: rgba(124, 200, 224, 0.12);
+}
+.lightbox__count { color: #9FB2BD; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 620px) {
+  .brand__logo { height: 38px; }
+  .hero__badge { width: 76px; height: 76px; padding: 8px; }
+  .footer__logo { height: 64px; }
+}
