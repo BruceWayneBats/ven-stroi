@@ -94,6 +94,8 @@ body {
 .hero__photo figcaption {
   left: auto;
   right: 14px;
+  top: 14px;
+  bottom: auto;
   background: rgba(0, 30, 50, 0.72);
   color: #fff;
   border-color: rgba(255, 255, 255, 0.18);
@@ -214,5 +216,7 @@ body {
 @media (max-width: 620px) {
   .brand__logo { height: 38px; }
   .hero__badge { width: 76px; height: 76px; padding: 8px; }
+  /* на мобильном панель навигации уходит под фото — подпись возвращается вниз */
+  .hero__photo figcaption { top: auto; bottom: 14px; }
   .footer__logo { height: 64px; }
 }
